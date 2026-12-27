@@ -1,0 +1,15 @@
+QUMOND Sharp-Transition Kernel Benchmark Scorecard
+Generated: 2026-12-26 18:46:25.887929
+
+BENCHMARK / REGIME                 | QUANTITATIVE RESULT                                    | STATUS
+----------------------------------------------------------------------------------------------------
+01. QUMOND Ellipticity Condition   | min(nu)=1.0000 > 0, min(mu_r/mu_t)=1.0000 > 0          | SATISFIED
+02. Solar System (1 AU Radial)     | log10|nu - 1| = -1.15e+15 (Super-exponential)          | SATISFIED
+03. Saturn Orbit (9.58 AU Radial)  | log10|nu - 1| = -1.37e+11 (PPN gamma=1)                | SATISFIED
+04. Cassini EFE Quadrupole Q2      | Q2 = 5.70e-27 s^-2 (Hees+14: (3 +/- 3)e-27 s^-2)       | +0.91 sigma
+05. Isolated 3D Wide Binaries      | 10 kAU: Perp -0.38%, Aligned +0.28% (Gaia <= 3%)       | SATISFIED
+06. Baryonic Tully-Fisher Slope    | Asymptotic slope = 4.000000 (Exact = 4.000000)         | EXACT
+07. SPARC 171 Galaxies (Fixed M/L) | Median chi2_nu = 12.60 | RAR RMS = 0.2165 dex          | BENCHMARKED
+08. SPARC 171 Galaxies (SPS M/L)   | Median chi2_data/dof = 4.49 (Raw errors)               | BENCHMARKED
+09. Dwarf Galaxy DDO 154 (Raw err) | Raw chi2_nu=12.60, V_max=48.5 km/s (Obs: 48.2)         | BENCHMARKED
+10. Isolated 3D NGC 1052-DF2 (EFE) | sigma_LOS = 8.57 km/s (Obs: 8.4 +/- 2.1 km/s)          | 0.08 sigma

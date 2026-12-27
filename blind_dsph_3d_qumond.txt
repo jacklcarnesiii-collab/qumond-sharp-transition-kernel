@@ -1,0 +1,10 @@
+Fornax        | g_ext=0.092 a0 | 3D QUMOND= 5.77 km/s | Obs=11.7+/-0.9 | -6.58 sigma
+Sculptor      | g_ext=0.159 a0 | 3D QUMOND= 2.73 km/s | Obs= 9.2+/-1.4 | -4.62 sigma
+Leo I         | g_ext=0.053 a0 | 3D QUMOND= 5.82 km/s | Obs= 9.2+/-1.4 | -2.41 sigma
+Draco         | g_ext=0.179 a0 | 3D QUMOND= 1.06 km/s | Obs= 9.1+/-1.2 | -6.70 sigma
+Carina        | g_ext=0.127 a0 | 3D QUMOND= 1.24 km/s | Obs= 6.6+/-1.2 | -4.47 sigma
+Sextans       | g_ext=0.153 a0 | 3D QUMOND= 0.77 km/s | Obs= 7.9+/-1.3 | -5.49 sigma
+Crater II     | g_ext=0.117 a0 | 3D QUMOND= 0.40 km/s | Obs= 2.7+/-0.3 | -7.68 sigma
+Antlia II     | g_ext=0.103 a0 | 3D QUMOND= 0.58 km/s | Obs= 5.7+/-1.1 | -4.65 sigma
+NGC1052-DF2   | g_ext=0.199 a0 | 3D QUMOND= 8.59 km/s | Obs= 8.4+/-2.1 | +0.09 sigma
+NGC1052-DF4   | g_ext=0.211 a0 | 3D QUMOND= 8.59 km/s | Obs= 4.2+/-2.2 | +2.00 sigma
