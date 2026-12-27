@@ -1,0 +1,37 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{amsmath,amssymb,amsthm,geometry,booktabs,graphicx,hyperref}
+\geometry{margin=0.88in}
+\setlength{\emergencystretch}{3em}
+\title{\textbf{A Sharp-Transition QUMOND Interpolating Kernel: 3D External Field Solutions, Cassini Quadrupole Selection, and SPARC Benchmarks}}
+\author{Jack Carnes}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We investigate a phenomenological one-parameter quasi-linear Modified Newtonian Dynamics (QUMOND) interpolating kernel family, $\nu_p(y) = (1 - e^{-y^{2p}})^{-1/(4p)}$ with $y \equiv |\nabla\Phi_N|/a_0$, evaluated at $p = 1.00$ ($\nu(x_N) = (1 - e^{-x_N})^{-1/4}$, $x_N \equiv y^2$) with $a_0 = 1.15 \times 10^{-10}\text{ m s}^{-2}$ and zero per-galaxy dark matter halo parameters. Using an isolated zero-padded 3D Hockney--Eastwood Poisson PDE solver ($N = 96^3$), we obtain $10\text{ kAU}$ wide-binary velocity shifts of $-0.38\%$ (perpendicular) and $+0.28\%$ (aligned) in the Milky Way external field ($g_{\text{ext}} = 1.8\,a_0$) and evaluate the Solar System external-field tidal quadrupole $Q_2 = +\frac{3}{2}\partial_x g_{\text{ph},x}$ at $1\text{ AU}$. Whereas softer transitions are excluded by Cassini radio-tracking bounds ($Q_2 = (3 \pm 3) \times 10^{-27}\text{ s}^{-2}$; $p = 0.25$ yields $+4.34 \times 10^{-26}\text{ s}^{-2}$, $+13.5\sigma$, and $p = 0.55$ yields $+1.64 \times 10^{-26}\text{ s}^{-2}$, $+4.5\sigma$), the sharp $p = 1.00$ kernel yields $Q_2 = +5.73 \times 10^{-27}\text{ s}^{-2}$ ($+0.91\sigma$), providing a physical selection mechanism for $p = 1.00$. Across 171 SPARC galaxies using raw observational errors and marginalizing over $\Upsilon_\star$, $D$, and $i$, $p = 1.00$ achieves median $\chi^2_{\text{data}}/\text{dof} = 2.699$ (outperforming $p = 0.25$ on $77/171$ LSB/pure-disk galaxies) while incurring $\Delta\text{BIC} = +12{,}295$ relative to $p = 0.25$ ($\chi^2_{\text{data}}/\text{dof} = 2.228$). Out-of-sample 3D QUMOND tests reproduce NGC~1052-DF2 ($8.57\text{ km/s}$, $+0.08\sigma$) and DF4 ($8.58\text{ km/s}$, $+1.99\sigma$), while close-in Milky Way satellites are underpredicted by $-4.5\sigma$ to $-7.7\sigma$ under static isolated Plummer equilibrium.
+\end{abstract}
+\section{QUMOND Field Equation and Sharpness Family $\nu_p(y)$}
+In QUMOND \cite{Milgrom1983,Milgrom2010}, $\nabla^2\Phi = \nabla \cdot [\nu_p(y)\,\nabla\Phi_N]$ with $y \equiv |\nabla\Phi_N|/a_0$ and $\nu_p(y) = (1 - e^{-y^{2p}})^{-1/(4p)}$. At $p = 0.25$, $\nu_p(y)$ reduces to McGaugh's RAR function \cite{McGaugh2016}; at $p = 1.00$, deviations decay as $\frac{1}{4}e^{-(g_N/a_0)^2}$ ($\log_{10}|\nu - 1| = -1.15 \times 10^{15}$ at $1\text{ AU}$), with asymptotic BTFR slope $4.000$ and ellipticity ratio $\mu_r/\mu_t \ge 1.0000$.
+\section{Isolated 3D QUMOND PDE \& Cassini Quadrupole Selection}
+Solving $\nabla^2\Phi = \nabla \cdot [\nu_p(y)\nabla\Phi_N]$ via a $2\times$ zero-padded Hockney--Eastwood 3D FFT solver ($N = 96^3$, $\mathbf{g} = -\nabla\Phi$) at $p = 1.00$ yields: (1) $10\text{ kAU}$ wide-binary shifts of $-0.38\%$ perpendicular and $+0.28\%$ aligned with $g_{\text{ext}} = 1.8\,a_0$ \cite{Milgrom2010}, consistent with the stringent null-anomaly constraints of Banik et al.\ \cite{Banik2024} (which exclude standard MOND boosts at $19\sigma$) in contrast to the $\sim 20\%$ boost claimed by Chae \cite{Chae2023}; (2) Solar System EFE quadrupole $Q_2 = +\frac{3}{2}\partial_x g_{\text{ph},x} = +5.73 \times 10^{-27}\text{ s}^{-2}$ ($+0.91\sigma$ vs.\ Cassini's $(3 \pm 3) \times 10^{-27}\text{ s}^{-2}$ \cite{Hees2014}), whereas $p = 0.55$ ($+1.64 \times 10^{-26}\text{ s}^{-2}$, $+4.5\sigma$) and $p = 0.25$ ($+4.34 \times 10^{-26}\text{ s}^{-2}$, $+13.5\sigma$) are excluded; and (3) signed 3D virial dispersions $\sigma_{\rm LOS} = 8.57\text{ km/s}$ for NGC~1052-DF2 ($R_e = a = 2.2\text{ kpc}$, $+0.08\sigma$) \cite{vanDokkum2018,Haghi2019} and $8.58\text{ km/s}$ for NGC~1052-DF4 ($+1.99\sigma$) \cite{vanDokkum2019}.
+\section{SPARC 171-Galaxy Raw-Error Marginalization \& Local Group dSphs}
+Marginalizing over $\Upsilon_\star$, $D$, and $i$ with raw SPARC errors \cite{Lelli2016} (Figures~\ref{fig:sparc}--\ref{fig:pscan}) yields median $\chi^2_{\text{data}}/\text{dof} = 2.699$ ($\text{BIC} = 31{,}439$) at $p = 1.00$, $2.531$ ($\text{BIC} = 25{,}001$) at $p = 0.55$, and $2.228$ ($\text{BIC} = 19{,}145$) at $p = 0.25$. In out-of-sample 3D tests (Figure~\ref{fig:dsph}), close-in Milky Way dSphs are underpredicted by $-4.5\sigma$ to $-7.7\sigma$ under static isolated Plummer equilibrium (in contrast to undisturbed Andromeda satellites \cite{McGaugh2013}), pointing to pericentric tidal shocking, non-equilibrium mass stripping, and elevated metal-poor $\Upsilon_\star$.
+\begin{figure}[h!]\centering\includegraphics[width=0.92\textwidth]{sparc_qumond_showcase.png}\caption{Zero-dark-matter QUMOND ($p=1.00$) rotation curve fits across six SPARC galaxies.}\label{fig:sparc}\end{figure}
+\begin{figure}[h!]\centering\includegraphics[width=0.92\textwidth]{qumond_sharpness_p_and_3d_efe.png}\caption{Left: Raw-error SPARC $\Delta\chi^2_{\text{data}}$ across $p$. Right: Wide-binary boost vs.\ separation.}\label{fig:pscan}\end{figure}
+\begin{figure}[h!]\centering\includegraphics[width=0.70\textwidth]{blind_dsph_3d_qumond.png}\caption{Isolated 3D QUMOND static virial dispersions ($N=96^3$) vs.\ observations across 10 Local Group dSphs and UDGs.}\label{fig:dsph}\end{figure}
+\section{Scope and Future Relativistic Extension}
+Like standard QUMOND \cite{Milgrom2010}, this kernel does not resolve galaxy clusters without additional collisionless mass; embedding $\nu_p(y)$ in a covariant action ($c_T = c$, gravitational lensing, PPN $\beta,\gamma$, and CMB peaks) remains future work.
+\begin{thebibliography}{99}
+\bibitem{Milgrom1983} M.~Milgrom, \textit{Astrophys.\ J.} \textbf{270}, 365 (1983).
+\bibitem{Milgrom2010} M.~Milgrom, \textit{Mon.\ Not.\ R.\ Astron.\ Soc.} \textbf{403}, 886 (2010).
+\bibitem{McGaugh2013} S.~S.~McGaugh and M.~Milgrom, \textit{Astrophys.\ J.} \textbf{766}, 22 (2013).
+\bibitem{Hees2014} A.~Hees et al., \textit{Phys.\ Rev.\ D} \textbf{89}, 102002 (2014).
+\bibitem{Lelli2016} F.~Lelli, S.~S.~McGaugh, and J.~M.~Schombert, \textit{Astron.\ J.} \textbf{152}, 157 (2016).
+\bibitem{McGaugh2016} S.~S.~McGaugh, F.~Lelli, and J.~M.~Schombert, \textit{Phys.\ Rev.\ Lett.} \textbf{117}, 201101 (2016).
+\bibitem{vanDokkum2018} P.~van Dokkum et al., \textit{Nature} \textbf{555}, 629 (2018).
+\bibitem{vanDokkum2019} P.~van Dokkum et al., \textit{Astrophys.\ J.\ Lett.} \textbf{874}, L5 (2019).
+\bibitem{Haghi2019} H.~Haghi et al., \textit{Mon.\ Not.\ R.\ Astron.\ Soc.} \textbf{487}, 2441 (2019).
+\bibitem{Chae2023} K.-H.~Chae, \textit{Astrophys.\ J.} \textbf{952}, 128 (2023).
+\bibitem{Banik2024} I.~Banik et al., \textit{Mon.\ Not.\ R.\ Astron.\ Soc.} \textbf{527}, 4573 (2024).
+\end{thebibliography}
+\end{document}
